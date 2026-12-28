@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
-import 'features/home/screens/home_children_screen.dart';
+import 'features/auth/screens/welcome_role_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
-      statusBarColor: Colors.white,
+      statusBarColor: AppColors.canvasBg,
       statusBarIconBrightness: Brightness.dark,
       statusBarBrightness: Brightness.light,
     ),
@@ -25,7 +26,7 @@ class SchoolHealthApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'CareUp Campus',
       theme: AppTheme.light,
-      home: const HomeChildrenScreen(),
+      home: const WelcomeRoleScreen(),
     );
   }
 }
