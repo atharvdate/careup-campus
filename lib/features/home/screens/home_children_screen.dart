@@ -5,16 +5,42 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/bottom_nav.dart';
 import '../../../core/widgets/screen_header.dart';
+
 import '../../assistant/screens/assistant_screen.dart';
 import '../../consent/screens/consent_details_screen.dart';
 import '../../health_record/screens/child_health_record_screen.dart';
+import '../../incident/screens/incident_notification_screen.dart';
 import '../../teleconsult/screens/book_teleconsult_screen.dart';
 import '../../teleconsult/screens/video_consult_screen.dart';
+
 import '../widgets/child_card.dart';
 import '../widgets/quick_action_tile.dart';
 
 class HomeChildrenScreen extends StatelessWidget {
   const HomeChildrenScreen({super.key});
+
+  // Open Health Record
+  void _openHealthRecord(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ChildHealthRecordScreen()),
+    );
+  }
+
+  // Open Incident Flow 2 separately
+  void _openIncidentUpdate(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const IncidentNotificationScreen()),
+    );
+  }
+
+  void _openAssistant(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AssistantScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,16 +49,19 @@ class HomeChildrenScreen extends StatelessWidget {
         child: Column(
           children: [
             const ScreenHeader(eyebrow: 'GOOD EVENING, NOURA', title: 'Home'),
+
             Expanded(
               child: ValueListenableBuilder<ConsultBooking?>(
                 valueListenable: ConsultBookingStore.activeBooking,
                 builder: (context, booking, _) {
                   final hasOmarConsult = booking?.childName == 'Omar Khalid';
+
                   final hasLamaConsult = booking?.childName == 'Lama Khalid';
 
                   return ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
+                      // Omar's child card
                       ChildCard(
                         name: 'Omar Khalid',
                         subtitle: 'Grade 7C · Al Noor Boys School',
@@ -55,6 +84,7 @@ class HomeChildrenScreen extends StatelessWidget {
                         onTap: () {
                           if (hasOmarConsult) {
                             ConsultBookingStore.clearBooking();
+
                             Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -64,16 +94,14 @@ class HomeChildrenScreen extends StatelessWidget {
                               ),
                             );
                           } else {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => const ChildHealthRecordScreen(),
-                              ),
-                            );
+                            _openHealthRecord(context);
                           }
                         },
                       ),
+
                       const SizedBox(height: 12),
+
+                      // Lama's child card
                       ChildCard(
                         name: 'Lama Khalid',
                         subtitle: 'Grade 3A · Al Yasmin Girls School',
@@ -104,6 +132,7 @@ class HomeChildrenScreen extends StatelessWidget {
                         onTap: () {
                           if (hasLamaConsult) {
                             ConsultBookingStore.clearBooking();
+
                             Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -125,7 +154,10 @@ class HomeChildrenScreen extends StatelessWidget {
                           }
                         },
                       ),
+
                       const SizedBox(height: 12),
+
+                      // Health record and Consents
                       Row(
                         children: [
                           Expanded(
@@ -134,36 +166,37 @@ class HomeChildrenScreen extends StatelessWidget {
                               iconBg: AppColors.softTeal,
                               iconColor: AppColors.primaryTeal,
                               label: 'Health record',
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) =>
-                                      const ChildHealthRecordScreen(),
-                                ),
-                              ),
+                              onTap: () => _openHealthRecord(context),
                             ),
                           ),
+
                           const SizedBox(width: 10),
+
                           Expanded(
                             child: QuickActionTile(
                               icon: AppIconType.shield,
                               iconBg: AppColors.softOrange,
                               iconColor: AppColors.alertOrange,
                               label: 'Consents',
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const ConsentDetailsScreen(
-                                    childName: 'Lama Khalid',
-                                    schoolName: 'Al Yasmin Girls School',
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const ConsentDetailsScreen(
+                                      childName: 'Lama Khalid',
+                                      schoolName: 'Al Yasmin Girls School',
+                                    ),
                                   ),
-                                ),
-                              ),
+                                );
+                              },
                             ),
                           ),
                         ],
                       ),
+
                       const SizedBox(height: 10),
+
+                      // Book consult and Assistant
                       Row(
                         children: [
                           Expanded(
@@ -172,29 +205,50 @@ class HomeChildrenScreen extends StatelessWidget {
                               iconBg: AppColors.softTeal,
                               iconColor: AppColors.primaryTeal,
                               label: 'Book a consult',
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const BookTeleconsultScreen(),
-                                ),
-                              ),
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        const BookTeleconsultScreen(),
+                                  ),
+                                );
+                              },
                             ),
                           ),
+
                           const SizedBox(width: 10),
+
                           Expanded(
                             child: QuickActionTile(
                               icon: AppIconType.spark,
                               iconBg: AppColors.softPurple,
                               iconColor: AppColors.iconPurple,
                               label: 'Ask the assistant',
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const AssistantScreen(),
-                                ),
-                              ),
+                              onTap: () => _openAssistant(context),
                             ),
                           ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 10),
+
+                      // Separate Incident Flow 2
+                      Row(
+                        children: [
+                          Expanded(
+                            child: QuickActionTile(
+                              icon: AppIconType.alert,
+                              iconBg: AppColors.softRed,
+                              iconColor: AppColors.criticalRed,
+                              label: 'Incident update',
+                              onTap: () => _openIncidentUpdate(context),
+                            ),
+                          ),
+
+                          const SizedBox(width: 10),
+
+                          const Expanded(child: SizedBox()),
                         ],
                       ),
                     ],
@@ -205,21 +259,17 @@ class HomeChildrenScreen extends StatelessWidget {
           ],
         ),
       ),
+
+      // Bottom navigation
       bottomNavigationBar: BottomNav(
         selectedIndex: 0,
         onTap: (index) {
           if (index == 1) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => const ChildHealthRecordScreen(),
-              ),
-            );
+            // Health Record tab
+            _openHealthRecord(context);
           } else if (index == 2) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const AssistantScreen()),
-            );
+            // Assistant tab
+            _openAssistant(context);
           }
         },
       ),

@@ -4,7 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/screen_header.dart';
-import '../../health_record/screens/child_health_record_screen.dart';
+import '../../incident_health_record/screens/child_health_record_screen.dart';
 import '../widgets/video_call_viewport.dart';
 
 class VideoConsultScreen extends StatefulWidget {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/app_colors.dart';
+import 'app_back_button.dart';
 
 class ScreenHeader extends StatelessWidget {
   final String eyebrow;
@@ -34,16 +35,7 @@ class ScreenHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           if (onBack != null) ...[
-            IconButton(
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              icon: const Icon(
-                Icons.arrow_back_ios_new,
-                size: 18,
-                color: AppColors.darkText,
-              ),
-              onPressed: onBack,
-            ),
+            AppBackButton(onPressed: onBack, size: 18),
             const SizedBox(width: 4),
           ],
           Expanded(

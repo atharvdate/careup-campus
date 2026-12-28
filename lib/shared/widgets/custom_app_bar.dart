@@ -2,9 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_text_styles.dart';
+import '../../core/widgets/app_back_button.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const CustomAppBar({super.key});
+  final bool showBackButton;
+  final VoidCallback? onBackPressed;
+
+  const CustomAppBar({
+    super.key,
+    this.showBackButton = false,
+    this.onBackPressed,
+  });
 
   @override
   Size get preferredSize => const Size.fromHeight(106);
@@ -17,23 +25,35 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: AppColors.white,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
-
       titleSpacing: 0,
 
       title: Padding(
-        padding: const EdgeInsets.only(left: 20, right: 20, bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.end,
+        padding: EdgeInsets.only(
+          left: showBackButton ? 8 : 20,
+          right: 20,
+          bottom: 16,
+        ),
+        child: Row(
           children: [
-            Text(
-              'Good evening, Noura'.toUpperCase(),
-              style: AppTextStyles.greeting,
+            if (showBackButton) ...[
+              AppBackButton(onPressed: onBackPressed, size: 18),
+              const SizedBox(width: 8),
+            ],
+
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    'Good evening, Noura'.toUpperCase(),
+                    style: AppTextStyles.greeting,
+                  ),
+                  const SizedBox(height: 6),
+                  Text('Home', style: AppTextStyles.screenTitle),
+                ],
+              ),
             ),
-
-            const SizedBox(height: 6),
-
-            Text('Home', style: AppTextStyles.screenTitle),
           ],
         ),
       ),
