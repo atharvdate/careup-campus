@@ -204,18 +204,26 @@ class HomeChildrenScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 10),
-                      QuickActionTile(
-                        icon: AppIconType.alert,
-                        iconBg: AppColors.softOrange,
-                        iconColor: AppColors.alertOrange,
-                        label: 'Clinic incident alert · Omar',
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const IncidentNotificationScreen(),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: QuickActionTile(
+                              icon: AppIconType.alert,
+                              iconBg: AppColors.softOrange,
+                              iconColor: AppColors.alertOrange,
+                              label: 'Clinic incident alert',
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      const IncidentNotificationScreen(),
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: 10),
+                          const Expanded(child: SizedBox()),
+                        ],
                       ),
                     ],
                   );
