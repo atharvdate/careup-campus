@@ -18,21 +18,13 @@ class VerifyOtpScreen extends StatefulWidget {
 class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   final List<TextEditingController> _controllers = List.generate(
     6,
-    (index) => TextEditingController(
-      text: index == 0
-          ? '4'
-          : index == 1
-          ? '8'
-          : index == 2
-          ? '2'
-          : '',
-    ),
+    (index) => TextEditingController(),
   );
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
 
   bool _hasError = false;
   int _triesLeft = 2;
-  int _activeIndex = 3;
+  int _activeIndex = 0;
 
   @override
   void initState() {
@@ -61,7 +53,8 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
   void _handleVerify() {
     final code = _enteredCode;
-    if (code.length < 6 || code == '482901') {
+    // Demo only. Real OTP checks belong on the server.
+    if (code != '123456') {
       setState(() {
         _hasError = true;
         if (_triesLeft > 1) _triesLeft--;
