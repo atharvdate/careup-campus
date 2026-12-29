@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/bottom_nav.dart';
-
+import '../../health_record/screens/update_health_info_screen.dart';
 import '../widgets/health_record_header.dart';
 import '../widgets/health_alerts_card.dart';
 import '../widgets/upload_report_button.dart';
@@ -15,8 +15,9 @@ class ChildHealthRecordScreen extends StatelessWidget {
   const ChildHealthRecordScreen({super.key, this.isHayFeverVerified = false});
 
   void _uploadReport(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Report upload will be connected soon.')),
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const UpdateHealthInfoScreen()),
     );
   }
 
@@ -30,7 +31,6 @@ class ChildHealthRecordScreen extends StatelessWidget {
       ),
       child: Scaffold(
         backgroundColor: AppColors.canvasBg,
-
         body: SafeArea(
           top: false,
           bottom: false,
