@@ -16,12 +16,12 @@ class QuickUnlockPinScreen extends StatefulWidget {
 class _QuickUnlockPinScreenState extends State<QuickUnlockPinScreen> {
   final List<TextEditingController> _controllers = List.generate(
     4,
-    (index) => TextEditingController(text: index < 3 ? '1' : ''),
+    (index) => TextEditingController(),
   );
   final List<FocusNode> _focusNodes = List.generate(4, (_) => FocusNode());
 
   bool _useFaceId = true;
-  int _activeIndex = 3;
+  int _activeIndex = 0;
 
   @override
   void initState() {
@@ -254,6 +254,12 @@ class _QuickUnlockPinScreenState extends State<QuickUnlockPinScreen> {
                 height: 48,
                 child: ElevatedButton(
                   onPressed: () {
+                    if (_controllers.any((c) => c.text.isEmpty)) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Please enter a 4-digit PIN')),
+                      );
+                      return;
+                    }
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../../core/widgets/secondary_outline_button.dart';
 import 'verify_otp_screen.dart';
 
 class SignInOtpScreen extends StatefulWidget {
@@ -14,9 +13,7 @@ class SignInOtpScreen extends StatefulWidget {
 }
 
 class _SignInOtpScreenState extends State<SignInOtpScreen> {
-  final TextEditingController _phoneController = TextEditingController(
-    text: '+966 5••••• 214',
-  );
+  final TextEditingController _phoneController = TextEditingController();
 
   @override
   void dispose() {
@@ -165,7 +162,13 @@ class _SignInOtpScreenState extends State<SignInOtpScreen> {
                         const SizedBox(height: 8),
                         TextField(
                           controller: _phoneController,
-                          keyboardType: TextInputType.phone,
+                          keyboardType: TextInputType.number,
+                          autofocus: true,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(10),
+                          ],
+                          onChanged: (_) => setState(() {}),
                           style:
                               AppTextStyles.body(color: const Color(0xFF0F2530))
                                   .copyWith(
@@ -175,6 +178,7 @@ class _SignInOtpScreenState extends State<SignInOtpScreen> {
                                     letterSpacing: 0,
                                   ),
                           decoration: InputDecoration(
+                            hintText: 'Enter mobile number',
                             prefixIcon: Padding(
                               padding: const EdgeInsets.all(14),
                               child: CustomPaint(
@@ -192,20 +196,30 @@ class _SignInOtpScreenState extends State<SignInOtpScreen> {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        SecondaryOutlineButton(
-                          label: 'Send OTP',
-                          onPressed: () {
-                            final phone = _phoneController.text.trim().isEmpty
-                                ? '+966 5••••• 214'
-                                : _phoneController.text.trim();
-                            Navigator.push(
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.green,
+                              foregroundColor: Colors.white,
+                              disabledBackgroundColor: AppColors.borderGray,
+                              disabledForegroundColor: AppColors.mutedText,
+                            ),
+                            onPressed: _phoneController.text.length == 10
+                                ? () {
+                                    final phone = _phoneController.text;
+                                    Navigator.push(
                               context,
                               MaterialPageRoute(
                                 builder: (_) =>
                                     VerifyOtpScreen(phoneNumber: phone),
                               ),
                             );
-                          },
+                                  }
+                                : null,
+                            child: const Text('Send OTP'),
+                          ),
                         ),
                       ],
                     ),
